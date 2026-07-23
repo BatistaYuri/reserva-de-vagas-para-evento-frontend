@@ -75,11 +75,22 @@ status in addition to color.
 
 ## Validation
 
-There are no automated tests or test script. Available checks are:
+End-to-end tests use Playwright with Chromium. The browser exercises the
+application through the Vite development server, while each test intercepts
+the `/api/v1` calls and supplies deterministic backend responses. The suites
+cover the public catalog, authentication, protected-route return, reservation
+creation, conflict refresh, reservation views and session expiration.
+
+Available checks are:
 
 ```bash
 npm run lint
 npm run build
+npm run test:e2e
 ```
 
-The build runs `tsc -b` before Vite.
+Install Chromium once in a new environment with
+`npx playwright install chromium`.
+
+The build runs `tsc -b` before Vite. Playwright traces the first retry and
+keeps screenshots for failed tests; generated artifacts are ignored by Git.
