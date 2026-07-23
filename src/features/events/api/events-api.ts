@@ -1,5 +1,5 @@
 import { apiRequest } from '../../../lib/api-client'
-import type { EventListItem } from '../types/event'
+import type { EventDetails, EventListItem } from '../types/event'
 
 export async function getEvents(signal?: AbortSignal): Promise<EventListItem[]> {
   const response = await apiRequest<unknown>('/events', { signal })
@@ -9,4 +9,8 @@ export async function getEvents(signal?: AbortSignal): Promise<EventListItem[]> 
   }
 
   return response as EventListItem[]
+}
+
+export function getEvent(eventId: string, signal?: AbortSignal): Promise<EventDetails> {
+  return apiRequest<EventDetails>(`/events/${encodeURIComponent(eventId)}`, {signal})
 }

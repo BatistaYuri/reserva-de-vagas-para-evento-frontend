@@ -29,6 +29,10 @@ export function EventCard({ event }: EventCardProps) {
           </div>
         </div>
       </div>
+      <Link className="event-card__link" to={`/events/${event.id}`}>
+        Ver detalhes
+      </Link>
     </article>
   )
 }
+import { Link } from 'react-router-dom'

@@ -36,8 +36,10 @@ button {
 }
 
 .brand {
+  color: inherit;
   font-size: 18px;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .app-content {
@@ -74,6 +76,31 @@ h1 {
   border: 1px solid #dce2ec;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgb(33 48 78 / 7%);
+}
+
+.event-card__link,
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #3157a4;
+}
+
+.event-details {
+  max-width: 640px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dce2ec;
+  border-radius: 12px;
+}
+
+.event-details h1 {
+  margin-top: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .event-card__title {
