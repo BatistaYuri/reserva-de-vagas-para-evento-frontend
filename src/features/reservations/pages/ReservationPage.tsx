@@ -12,6 +12,10 @@ function getErrorMessage(error: unknown): string {
     return 'Não foi possível conectar à API.'
   }
 
+  if (error instanceof ApiError && error.status === 404) {
+    return 'Reserva não encontrada.'
+  }
+
   if (error instanceof ApiError && error.status >= 500) {
     return 'Ocorreu um erro inesperado. Tente novamente.'
   }
@@ -51,6 +55,10 @@ export function ReservationPage() {
         setReservation(loadedReservation)
       } catch (error) {
         if (error instanceof Error && error.name === 'AbortError') {
+          return
+        }
+
+        if (error instanceof ApiError && error.status === 401) {
           return
         }
 

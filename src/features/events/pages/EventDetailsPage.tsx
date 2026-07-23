@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { ApiError, NetworkError } from '../../../lib/api-client'
@@ -7,7 +7,7 @@ import { EventDetails } from '../components/EventDetails'
 import type { EventDetails as EventDetailsType } from '../types/event'
 
 type EventDetailsPageProps = {
-  renderActions?: (event: EventDetailsType) => ReactNode
+  renderActions?: (event: EventDetailsType, refreshEvent: () => void) => ReactNode
 }
 
 function getErrorMessage(error: unknown): string {
@@ -32,10 +32,15 @@ function getErrorMessage(error: unknown): string {
 
 export function EventDetailsPage({ renderActions }: EventDetailsPageProps) {
   const { eventId } = useParams()
+  const loadedEventId = useRef<string | null>(null)
   const [event, setEvent] = useState<EventDetailsType | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [requestVersion, setRequestVersion] = useState(0)
+
+  function refreshEvent() {
+    setRequestVersion((value) => value + 1)
+  }
 
   useEffect(() => {
     if (!eventId) {
@@ -48,11 +53,15 @@ export function EventDetailsPage({ renderActions }: EventDetailsPageProps) {
     const controller = new AbortController()
 
     async function loadEvent() {
-      setIsLoading(true)
+      if (loadedEventId.current !== currentEventId) {
+        setIsLoading(true)
+      }
+
       setErrorMessage(null)
 
       try {
         const loadedEvent = await getEvent(currentEventId, controller.signal)
+        loadedEventId.current = currentEventId
         setEvent(loadedEvent)
       } catch (error) {
         if (error instanceof Error && error.name === 'AbortError') {
@@ -81,7 +90,7 @@ export function EventDetailsPage({ renderActions }: EventDetailsPageProps) {
       <section className="feedback-panel">
         <p role="alert">{errorMessage}</p>
         <div className="actions">
-          <button className="button" type="button" onClick={() => setRequestVersion((value) => value + 1)}>
+          <button className="button" type="button" onClick={refreshEvent}>
             Tentar novamente
           </button>
           <Link to="/events">Voltar para eventos</Link>
@@ -98,7 +107,7 @@ export function EventDetailsPage({ renderActions }: EventDetailsPageProps) {
     <section>
       <Link className="back-link" to="/events">Voltar para eventos</Link>
       <EventDetails event={event} />
-      {renderActions?.(event)}
+      {renderActions?.(event, refreshEvent)}
     </section>
   )
 }

@@ -50,6 +50,10 @@ export function ReservationsPage() {
           return
         }
 
+        if (error instanceof ApiError && error.status === 401) {
+          return
+        }
+
         setErrorMessage(getErrorMessage(error))
       } finally {
         if (!controller.signal.aborted) {

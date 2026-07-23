@@ -44,8 +44,12 @@ function App() {
             path="/events/:eventId"
             element={(
               <EventDetailsPage
-                renderActions={(event) => (
-                  <ReserveEventButton eventId={event.id} />
+                renderActions={(event, refreshEvent) => (
+                  <ReserveEventButton
+                    eventId={event.id}
+                    isSoldOut={event.availableSpots === 0}
+                    onConflict={refreshEvent}
+                  />
                 )}
               />
             )}

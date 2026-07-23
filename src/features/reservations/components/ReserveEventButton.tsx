@@ -7,11 +7,17 @@ import { createReservation } from '../api/reservations-api'
 
 type ReserveEventButtonProps = {
   eventId: string
+  isSoldOut: boolean
+  onConflict: () => void
 }
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof NetworkError) {
     return 'Não foi possível conectar à API.'
+  }
+
+  if (error instanceof ApiError && error.status === 409) {
+    return 'A vaga não pôde ser reservada: o evento está lotado ou você já possui uma reserva.'
   }
 
   if (error instanceof ApiError && error.status >= 500) {
@@ -21,7 +27,7 @@ function getErrorMessage(error: unknown): string {
   return 'Não foi possível reservar a vaga.'
 }
 
-export function ReserveEventButton({ eventId }: ReserveEventButtonProps) {
+export function ReserveEventButton({ eventId, isSoldOut, onConflict }: ReserveEventButtonProps) {
   const location = useLocation()
   const navigate = useNavigate()
   const { isAuthenticated, token } = useAuth()
@@ -49,6 +55,10 @@ export function ReserveEventButton({ eventId }: ReserveEventButtonProps) {
       navigate(`/reservations/${encodeURIComponent(reservation.id)}`)
     } catch (error) {
       setErrorMessage(getErrorMessage(error))
+
+      if (error instanceof ApiError && error.status === 409) {
+        onConflict()
+      }
     } finally {
       requestInProgress.current = false
       setIsSubmitting(false)
@@ -60,10 +70,10 @@ export function ReserveEventButton({ eventId }: ReserveEventButtonProps) {
       <button
         className="button"
         type="button"
-        disabled={isSubmitting}
+        disabled={isSubmitting || isSoldOut}
         onClick={handleReservation}
       >
-        {isSubmitting ? 'Reservando...' : 'Reservar vaga'}
+        {isSubmitting ? 'Reservando...' : isSoldOut ? 'Evento lotado' : 'Reservar vaga'}
       </button>
       {errorMessage && (
         <p className="form-message form-message--error" role="alert">
