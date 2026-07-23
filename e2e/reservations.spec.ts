@@ -104,6 +104,14 @@ test.describe('reservas autenticadas', () => {
     await expect(
       page.getByRole('heading', { name: 'Reserva confirmada' }),
     ).toBeVisible()
+    await page
+      .getByRole('link', { name: 'Voltar para minhas reservas' })
+      .click()
+
+    await expect(page).toHaveURL('/reservations')
+    await expect(
+      page.getByRole('heading', { name: 'Minhas reservas' }),
+    ).toBeVisible()
   })
 
   test('limpa a sessão e redireciona ao receber 401', async ({ page }) => {
