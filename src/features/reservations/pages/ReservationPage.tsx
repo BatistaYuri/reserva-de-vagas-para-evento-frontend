@@ -91,7 +91,7 @@ export function ReservationPage() {
           >
             Tentar novamente
           </button>
-          <Link to="/events">Voltar para eventos</Link>
+          <Link to="/reservations">Voltar para minhas reservas</Link>
         </div>
       </section>
     )
@@ -103,8 +103,8 @@ export function ReservationPage() {
 
   return (
     <section>
-      <Link className="back-link" to={`/events/${reservation.eventId}`}>
-        Voltar para o evento
+      <Link className="back-link" to="/reservations">
+        Voltar para minhas reservas
       </Link>
       <ReservationConfirmation reservation={reservation} />
     </section>
