@@ -6,11 +6,10 @@ import { login as loginRequest } from '../api/auth-api'
 import { LoginForm } from '../components/LoginForm'
 import { useAuth } from '../context/useAuth'
 import type { LoginInput } from '../types/auth'
-
-type LoginLocationState = {
-  email?: unknown
-  registrationSucceeded?: unknown
-}
+import {
+  getSafeReturnTo,
+  type AuthNavigationState,
+} from '../utils/auth-navigation'
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof NetworkError) {
@@ -34,11 +33,13 @@ export function LoginPage() {
   const { login } = useAuth()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const locationState = location.state as LoginLocationState | null
+  const locationState = location.state as AuthNavigationState | null
   const initialEmail =
     typeof locationState?.email === 'string' ? locationState.email : undefined
   const registrationSucceeded =
     locationState?.registrationSucceeded === true
+  const sessionExpired = locationState?.sessionExpired === true
+  const returnTo = getSafeReturnTo(locationState?.returnTo)
 
   async function handleSubmit(input: LoginInput) {
     if (isSubmitting) {
@@ -51,7 +52,7 @@ export function LoginPage() {
     try {
       const response = await loginRequest(input)
       login(response.accessToken)
-      navigate('/events', { replace: true })
+      navigate(returnTo ?? '/events', { replace: true })
     } catch (error) {
       setErrorMessage(getErrorMessage(error))
       setIsSubmitting(false)
@@ -65,6 +66,11 @@ export function LoginPage() {
         {registrationSucceeded && (
           <p className="form-message form-message--success" role="status">
             Conta criada com sucesso. Agora faça login.
+          </p>
+        )}
+        {sessionExpired && (
+          <p className="form-message form-message--error" role="alert">
+            Sua sessão expirou. Entre novamente.
           </p>
         )}
         <LoginForm

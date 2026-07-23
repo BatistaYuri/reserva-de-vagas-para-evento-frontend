@@ -4,6 +4,20 @@ type ApiRequestOptions = RequestInit & {
   accessToken?: string
 }
 
+type UnauthorizedHandler = () => void
+
+let unauthorizedHandler: UnauthorizedHandler | null = null
+
+export function setUnauthorizedHandler(handler: UnauthorizedHandler) {
+  unauthorizedHandler = handler
+
+  return () => {
+    if (unauthorizedHandler === handler) {
+      unauthorizedHandler = null
+    }
+  }
+}
+
 export class ApiError extends Error {
   readonly status: number
   readonly data: unknown
@@ -83,6 +97,10 @@ export async function apiRequest<T = void>(path: string, options: ApiRequestOpti
   const data = await parseResponse(response)
 
   if (!response.ok) {
+    if (response.status === 401 && accessToken) {
+      unauthorizedHandler?.()
+    }
+
     throw new ApiError(response.status, data)
   }
 
