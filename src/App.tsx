@@ -5,6 +5,7 @@ import { LoginPage } from './features/auth/pages/LoginPage'
 import { RegisterPage } from './features/auth/pages/RegisterPage'
 import { EventDetailsPage } from './features/events/pages/EventDetailsPage'
 import { EventsPage } from './features/events/pages/EventsPage'
+import { ReserveEventButton } from './features/reservations/components/ReserveEventButton'
 
 function App() {
   const { isAuthenticated, logout } = useAuth()
@@ -33,7 +34,16 @@ function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/events" replace />} />
           <Route path="/events" element={<EventsPage />} />
-          <Route path="/events/:eventId" element={<EventDetailsPage />} />
+          <Route
+            path="/events/:eventId"
+            element={(
+              <EventDetailsPage
+                renderActions={(event) => (
+                  <ReserveEventButton eventId={event.id} />
+                )}
+              />
+            )}
+          />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
         </Routes>

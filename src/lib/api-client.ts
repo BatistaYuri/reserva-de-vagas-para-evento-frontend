@@ -2,6 +2,7 @@ const API_BASE_PATH = '/api/v1'
 
 type ApiRequestOptions = RequestInit & {
   accessToken?: string
+  expectedStatus?: number
 }
 
 type UnauthorizedHandler = () => void
@@ -68,7 +69,7 @@ function createApiUrl(path: string): string {
 }
 
 export async function apiRequest<T = void>(path: string, options: ApiRequestOptions = {}): Promise<T> {
-  const { accessToken, ...requestOptions } = options
+  const { accessToken, expectedStatus, ...requestOptions } = options
   const headers = new Headers(requestOptions.headers)
 
   if (requestOptions.body != null && !headers.has('Content-Type')) {
@@ -101,6 +102,10 @@ export async function apiRequest<T = void>(path: string, options: ApiRequestOpti
       unauthorizedHandler?.()
     }
 
+    throw new ApiError(response.status, data)
+  }
+
+  if (expectedStatus !== undefined && response.status !== expectedStatus) {
     throw new ApiError(response.status, data)
   }
 
