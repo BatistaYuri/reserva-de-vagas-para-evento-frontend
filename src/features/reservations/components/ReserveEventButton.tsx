@@ -28,7 +28,6 @@ export function ReserveEventButton({ eventId }: ReserveEventButtonProps) {
   const requestInProgress = useRef(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const [isSuccessful, setIsSuccessful] = useState(false)
 
   async function handleReservation() {
     if (requestInProgress.current) {
@@ -44,11 +43,10 @@ export function ReserveEventButton({ eventId }: ReserveEventButtonProps) {
     requestInProgress.current = true
     setIsSubmitting(true)
     setErrorMessage(null)
-    setIsSuccessful(false)
 
     try {
-      await createReservation(eventId, token)
-      setIsSuccessful(true)
+      const reservation = await createReservation(eventId, token)
+      navigate(`/reservations/${encodeURIComponent(reservation.id)}`)
     } catch (error) {
       setErrorMessage(getErrorMessage(error))
     } finally {
@@ -70,11 +68,6 @@ export function ReserveEventButton({ eventId }: ReserveEventButtonProps) {
       {errorMessage && (
         <p className="form-message form-message--error" role="alert">
           {errorMessage}
-        </p>
-      )}
-      {isSuccessful && (
-        <p className="form-message form-message--success" role="status">
-          Reserva criada com sucesso.
         </p>
       )}
     </div>

@@ -6,6 +6,8 @@ import { RegisterPage } from './features/auth/pages/RegisterPage'
 import { EventDetailsPage } from './features/events/pages/EventDetailsPage'
 import { EventsPage } from './features/events/pages/EventsPage'
 import { ReserveEventButton } from './features/reservations/components/ReserveEventButton'
+import { ReservationPage } from './features/reservations/pages/ReservationPage'
+import { ProtectedRoute } from './routes/ProtectedRoute'
 
 function App() {
   const { isAuthenticated, logout } = useAuth()
@@ -46,6 +48,12 @@ function App() {
           />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route
+              path="/reservations/:reservationId"
+              element={<ReservationPage />}
+            />
+          </Route>
         </Routes>
       </main>
     </>

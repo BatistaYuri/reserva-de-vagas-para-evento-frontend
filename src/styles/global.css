@@ -292,3 +292,36 @@ h1 {
   max-width: 640px;
   margin-top: 24px;
 }
+
+.reservation-confirmation {
+  max-width: 640px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dce2ec;
+  border-radius: 12px;
+}
+
+.reservation-confirmation h1 {
+  margin-top: 0;
+}
+
+.reservation-confirmation__details {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.reservation-confirmation__details > div {
+  display: grid;
+  gap: 4px;
+}
+
+.reservation-confirmation__label {
+  color: #647086;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.reservation-confirmation__value {
+  overflow-wrap: anywhere;
+}

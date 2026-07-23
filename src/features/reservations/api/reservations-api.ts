@@ -9,3 +9,7 @@ export function createReservation(eventId: string, accessToken: string): Promise
     },
   )
 }
+
+export function getReservation(reservationId: string, accessToken: string, signal?: AbortSignal): Promise<Reservation> {
+  return apiRequest<Reservation>(`/reservations/${encodeURIComponent(reservationId)}`, { accessToken, signal })
+}
