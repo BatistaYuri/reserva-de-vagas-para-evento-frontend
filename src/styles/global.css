@@ -1,0 +1,151 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(calc(100% - 32px), 1120px);
+  margin-inline: auto;
+}
+
+.app-header {
+  color: #fff;
+  background: #243b72;
+  box-shadow: 0 1px 4px rgb(20 35 65 / 20%);
+}
+
+.app-header .container {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.app-content {
+  padding-block: 40px;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.page-intro {
+  margin: 12px 0 32px;
+  color: #59657a;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-grid__item {
+  min-width: 0;
+}
+
+.event-card {
+  height: 100%;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dce2ec;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(33 48 78 / 7%);
+}
+
+.event-card__title {
+  margin: 0 0 24px;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.event-card__details {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.event-card__details > div {
+  display: grid;
+  gap: 4px;
+}
+
+.event-card__label {
+  display: block;
+  color: #647086;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.availability {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.availability--open {
+  color: #14663b;
+  background: #e2f6ea;
+}
+
+.availability--closed {
+  color: #9a2f2f;
+  background: #fbe8e8;
+}
+
+.feedback,
+.feedback-panel {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dce2ec;
+  border-radius: 12px;
+}
+
+.feedback-panel h1,
+.feedback-panel p:first-child {
+  margin-top: 0;
+}
+
+.button {
+  padding: 10px 16px;
+  color: #fff;
+  font-weight: 600;
+  background: #3157a4;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #274787;
+}
+
+.button:focus-visible {
+  outline: 3px solid #8db2ff;
+  outline-offset: 2px;
+}
