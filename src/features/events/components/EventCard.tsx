@@ -1,3 +1,4 @@
+import { Card } from '../../../components/Card'
 import type { EventListItem } from '../types/event'
 import { formatDateTime } from '../../../utils/date-formatters'
 
@@ -7,7 +8,8 @@ type EventCardProps = {
 
 export function EventCard({ event }: EventCardProps) {
   return (
-    <article className="event-card">
+    <Card className="event-card" interactive>
+      <span className="event-card__eyebrow">Evento PariPassu</span>
       <h2 className="event-card__title">{event.name}</h2>
       <div className="event-card__details">
         <div>
@@ -32,7 +34,7 @@ export function EventCard({ event }: EventCardProps) {
       <Link className="event-card__link" to={`/events/${event.id}`}>
         Ver detalhes
       </Link>
-    </article>
+    </Card>
   )
 }
 import { Link } from 'react-router-dom'

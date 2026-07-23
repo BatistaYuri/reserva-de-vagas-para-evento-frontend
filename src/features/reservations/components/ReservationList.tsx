@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 
+import { Card } from '../../../components/Card'
 import type { Reservation } from '../types/reservation'
 import { ReservationDetails } from './ReservationDetails'
 
@@ -13,7 +14,11 @@ export function ReservationList({ reservations }: ReservationListProps) {
       <h1 id="reservations-heading">Minhas reservas</h1>
       <div className="reservation-list">
         {reservations.map((reservation) => (
-          <article className="reservation-list__item" key={reservation.id}>
+          <Card
+            className="reservation-list__item"
+            interactive
+            key={reservation.id}
+          >
             <ReservationDetails reservation={reservation} />
             <Link
               className="reservation-list__link"
@@ -21,7 +26,7 @@ export function ReservationList({ reservations }: ReservationListProps) {
             >
               Ver detalhes
             </Link>
-          </article>
+          </Card>
         ))}
       </div>
     </section>
