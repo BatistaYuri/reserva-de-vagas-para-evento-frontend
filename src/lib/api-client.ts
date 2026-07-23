@@ -1,5 +1,9 @@
 const API_BASE_PATH = '/api/v1'
 
+type ApiRequestOptions = RequestInit & {
+  accessToken?: string
+}
+
 export class ApiError extends Error {
   readonly status: number
   readonly data: unknown
@@ -49,21 +53,23 @@ function createApiUrl(path: string): string {
   return `${API_BASE_PATH}${normalizedPath}`
 }
 
-export async function apiRequest<T = void>(
-  path: string,
-  options: RequestInit = {},
-): Promise<T> {
-  const headers = new Headers(options.headers)
+export async function apiRequest<T = void>(path: string, options: ApiRequestOptions = {}): Promise<T> {
+  const { accessToken, ...requestOptions } = options
+  const headers = new Headers(requestOptions.headers)
 
-  if (options.body != null && !headers.has('Content-Type')) {
+  if (requestOptions.body != null && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
+  }
+
+  if (accessToken) {
+    headers.set('Authorization', `Bearer ${accessToken}`)
   }
 
   let response: Response
 
   try {
     response = await fetch(createApiUrl(path), {
-      ...options,
+      ...requestOptions,
       headers,
     })
   } catch (error) {

@@ -58,6 +58,15 @@ input {
   color: inherit;
 }
 
+.nav-button {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
 .app-content {
   padding-block: 40px;
 }
@@ -260,8 +269,16 @@ h1 {
 .form-message {
   margin: 0;
   padding: 12px;
-  background: #fbe8e8;
   border-radius: 8px;
+}
+
+.form-message--error {
+  background: #fbe8e8;
+}
+
+.form-message--success {
+  color: #14663b;
+  background: #e2f6ea;
 }
 
 .auth-alternative {

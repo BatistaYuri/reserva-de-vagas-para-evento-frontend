@@ -1,6 +1,9 @@
 import { useState, type FormEvent } from 'react'
 
+import { FormError } from '../../../components/FormError'
+import { FormField } from '../../../components/FormField'
 import type { RegisterInput } from '../types/auth'
+import { getEmailError } from '../utils/auth-validation'
 
 type RegisterFormProps = {
   errorMessage: string | null
@@ -10,10 +13,9 @@ type RegisterFormProps = {
 
 type FieldErrors = Partial<Record<keyof RegisterInput, string>>
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
 function validate(input: RegisterInput): FieldErrors {
   const errors: FieldErrors = {}
+  const emailError = getEmailError(input.email)
 
   if (!input.name) {
     errors.name = 'Informe seu nome.'
@@ -21,12 +23,8 @@ function validate(input: RegisterInput): FieldErrors {
     errors.name = 'O nome deve ter no máximo 150 caracteres.'
   }
 
-  if (!input.email) {
-    errors.email = 'Informe seu e-mail.'
-  } else if (input.email.length > 320) {
-    errors.email = 'O e-mail deve ter no máximo 320 caracteres.'
-  } else if (!EMAIL_PATTERN.test(input.email)) {
-    errors.email = 'Informe um e-mail válido.'
+  if (emailError) {
+    errors.email = emailError
   }
 
   if (!input.password) {
@@ -63,74 +61,39 @@ export function RegisterForm({errorMessage, isSubmitting, onSubmit}: RegisterFor
 
   return (
     <form className="auth-form" noValidate onSubmit={handleSubmit}>
-      {errorMessage && (
-        <p className="form-message form-message--error" role="alert">
-          {errorMessage}
-        </p>
-      )}
-
-      <div className="form-field">
-        <label htmlFor="name">Nome</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          autoComplete="name"
-          maxLength={150}
-          aria-describedby={fieldErrors.name ? 'name-error' : undefined}
-          aria-invalid={Boolean(fieldErrors.name)}
-          disabled={isSubmitting}
-        />
-        {fieldErrors.name && (
-          <span id="name-error" className="field-error">
-            {fieldErrors.name}
-          </span>
-        )}
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="email">E-mail</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          maxLength={320}
-          aria-describedby={fieldErrors.email ? 'email-error' : undefined}
-          aria-invalid={Boolean(fieldErrors.email)}
-          disabled={isSubmitting}
-        />
-        {fieldErrors.email && (
-          <span id="email-error" className="field-error">
-            {fieldErrors.email}
-          </span>
-        )}
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="password">Senha</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          minLength={8}
-          maxLength={64}
-          aria-describedby={fieldErrors.password ? 'password-error' : 'password-hint'}
-          aria-invalid={Boolean(fieldErrors.password)}
-          disabled={isSubmitting}
-        />
-        {fieldErrors.password ? (
-          <span id="password-error" className="field-error">
-            {fieldErrors.password}
-          </span>
-        ) : (
-          <span id="password-hint" className="field-hint">
-            Use entre 8 e 64 caracteres.
-          </span>
-        )}
-      </div>
-
+      <FormError message={errorMessage} />
+      <FormField
+        id="register-name"
+        name="name"
+        type="text"
+        label="Nome"
+        autoComplete="name"
+        maxLength={150}
+        error={fieldErrors.name}
+        disabled={isSubmitting}
+      />
+      <FormField
+        id="register-email"
+        name="email"
+        type="email"
+        label="E-mail"
+        autoComplete="email"
+        maxLength={320}
+        error={fieldErrors.email}
+        disabled={isSubmitting}
+      />
+      <FormField
+        id="register-password"
+        name="password"
+        type="password"
+        label="Senha"
+        autoComplete="new-password"
+        minLength={8}
+        maxLength={64}
+        error={fieldErrors.password}
+        hint="Use entre 8 e 64 caracteres."
+        disabled={isSubmitting}
+      />
       <button className="button" type="submit" disabled={isSubmitting}>
         {isSubmitting ? 'Criando conta...' : 'Criar conta'}
       </button>

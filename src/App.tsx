@@ -1,10 +1,14 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 
+import { useAuth } from './features/auth/context/useAuth'
+import { LoginPage } from './features/auth/pages/LoginPage'
 import { RegisterPage } from './features/auth/pages/RegisterPage'
 import { EventDetailsPage } from './features/events/pages/EventDetailsPage'
 import { EventsPage } from './features/events/pages/EventsPage'
 
 function App() {
+  const { isAuthenticated, logout } = useAuth()
+
   return (
     <>
       <header className="app-header">
@@ -12,7 +16,16 @@ function App() {
           <Link className="brand" to="/events">Reserva de Eventos</Link>
           <nav className="app-nav" aria-label="Navegação principal">
             <Link to="/events">Eventos</Link>
-            <Link to="/register">Criar conta</Link>
+            {isAuthenticated ? (
+              <button className="nav-button" type="button" onClick={logout}>
+                Sair
+              </button>
+            ) : (
+              <>
+                <Link to="/login">Entrar</Link>
+                <Link to="/register">Criar conta</Link>
+              </>
+            )}
           </nav>
         </div>
       </header>
@@ -21,6 +34,7 @@ function App() {
           <Route path="/" element={<Navigate to="/events" replace />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/events/:eventId" element={<EventDetailsPage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
         </Routes>
       </main>

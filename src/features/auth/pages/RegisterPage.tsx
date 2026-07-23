@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { ApiError, NetworkError } from '../../../lib/api-client'
-import { register } from '../api/register'
+import { register } from '../api/auth-api'
 import { RegisterForm } from '../components/RegisterForm'
 import type { RegisterInput } from '../types/auth'
 
@@ -41,7 +41,13 @@ export function RegisterPage() {
 
     try {
       await register(input)
-      navigate('/login', { replace: true })
+      navigate('/login', {
+        replace: true,
+        state: {
+          email: input.email,
+          registrationSucceeded: true,
+        },
+      })
     } catch (error) {
       setErrorMessage(getErrorMessage(error))
       setIsSubmitting(false)
