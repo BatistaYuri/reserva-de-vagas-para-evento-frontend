@@ -1,10 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { ApiError, NetworkError } from '../../../lib/api-client'
 import { getEvent } from '../api/events-api'
 import { EventDetails } from '../components/EventDetails'
 import type { EventDetails as EventDetailsType } from '../types/event'
+
+type EventDetailsPageProps = {
+  renderActions?: (event: EventDetailsType) => ReactNode
+}
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof NetworkError) {
@@ -26,7 +30,7 @@ function getErrorMessage(error: unknown): string {
   return 'Não foi possível carregar o evento.'
 }
 
-export function EventDetailsPage() {
+export function EventDetailsPage({ renderActions }: EventDetailsPageProps) {
   const { eventId } = useParams()
   const [event, setEvent] = useState<EventDetailsType | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -94,6 +98,7 @@ export function EventDetailsPage() {
     <section>
       <Link className="back-link" to="/events">Voltar para eventos</Link>
       <EventDetails event={event} />
+      {renderActions?.(event)}
     </section>
   )
 }

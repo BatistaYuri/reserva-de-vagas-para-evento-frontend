@@ -1,5 +1,5 @@
 import type { EventListItem } from '../types/event'
-import { formatEventDate } from '../utils/event-formatters'
+import { formatDateTime } from '../../../utils/date-formatters'
 
 type EventCardProps = {
   event: EventListItem
@@ -12,7 +12,7 @@ export function EventCard({ event }: EventCardProps) {
       <div className="event-card__details">
         <div>
           <span className="event-card__label">Data</span>
-          <span>{formatEventDate(event.startsAt)}</span>
+          <span>{formatDateTime(event.startsAt)}</span>
         </div>
         <div>
           <span className="event-card__label">Local</span>
