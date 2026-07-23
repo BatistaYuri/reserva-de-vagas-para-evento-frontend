@@ -305,23 +305,42 @@ h1 {
   margin-top: 0;
 }
 
-.reservation-confirmation__details {
+.reservation-details {
   display: grid;
   gap: 16px;
   margin: 0;
 }
 
-.reservation-confirmation__details > div {
+.reservation-details > div {
   display: grid;
   gap: 4px;
 }
 
-.reservation-confirmation__label {
+.reservation-details__label {
   color: #647086;
   font-size: 14px;
   font-weight: 600;
 }
 
-.reservation-confirmation__value {
+.reservation-details__value {
   overflow-wrap: anywhere;
+}
+
+.reservation-list {
+  display: grid;
+  gap: 16px;
+}
+
+.reservation-list__item {
+  max-width: 640px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dce2ec;
+  border-radius: 12px;
+}
+
+.reservation-list__link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #3157a4;
 }

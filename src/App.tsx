@@ -7,6 +7,7 @@ import { EventDetailsPage } from './features/events/pages/EventDetailsPage'
 import { EventsPage } from './features/events/pages/EventsPage'
 import { ReserveEventButton } from './features/reservations/components/ReserveEventButton'
 import { ReservationPage } from './features/reservations/pages/ReservationPage'
+import { ReservationsPage } from './features/reservations/pages/ReservationsPage'
 import { ProtectedRoute } from './routes/ProtectedRoute'
 
 function App() {
@@ -20,9 +21,12 @@ function App() {
           <nav className="app-nav" aria-label="Navegação principal">
             <Link to="/events">Eventos</Link>
             {isAuthenticated ? (
-              <button className="nav-button" type="button" onClick={logout}>
-                Sair
-              </button>
+              <>
+                <Link to="/reservations">Minhas reservas</Link>
+                <button className="nav-button" type="button" onClick={logout}>
+                  Sair
+                </button>
+              </>
             ) : (
               <>
                 <Link to="/login">Entrar</Link>
@@ -49,6 +53,7 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route element={<ProtectedRoute />}>
+            <Route path="/reservations" element={<ReservationsPage />} />
             <Route
               path="/reservations/:reservationId"
               element={<ReservationPage />}
