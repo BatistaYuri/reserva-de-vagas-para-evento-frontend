@@ -1,3 +1,4 @@
+import { Card } from '../../../components/Card'
 import type { EventDetails as EventDetailsType } from '../types/event'
 import { formatDateTime } from '../../../utils/date-formatters'
 
@@ -9,7 +10,7 @@ export function EventDetails({ event }: EventDetailsProps) {
   const hasAvailableSpots = event.availableSpots > 0
 
   return (
-    <article className="event-details">
+    <Card className="event-details">
       <h1>{event.name}</h1>
       <div className="event-card__details">
         <div>
@@ -39,6 +40,6 @@ export function EventDetails({ event }: EventDetailsProps) {
           </div>
         </div>
       </div>
-    </article>
+    </Card>
   )
 }

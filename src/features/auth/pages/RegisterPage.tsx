@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
+import { Card } from '../../../components/Card'
 import { ApiError, NetworkError } from '../../../lib/api-client'
 import { register } from '../api/auth-api'
 import { RegisterForm } from '../components/RegisterForm'
@@ -56,7 +57,7 @@ export function RegisterPage() {
 
   return (
     <section className="auth-page" aria-labelledby="register-title">
-      <div className="auth-panel">
+      <Card className="auth-panel">
         <h1 id="register-title">Criar conta</h1>
         <RegisterForm
           errorMessage={errorMessage}
@@ -66,7 +67,7 @@ export function RegisterPage() {
         <p className="auth-alternative">
           Já possui uma conta? <Link to="/login">Entrar</Link>
         </p>
-      </div>
+      </Card>
     </section>
   )
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
+import { Card } from '../../../components/Card'
 import { ApiError, NetworkError } from '../../../lib/api-client'
 import { login as loginRequest } from '../api/auth-api'
 import { LoginForm } from '../components/LoginForm'
@@ -61,7 +62,7 @@ export function LoginPage() {
 
   return (
     <section className="auth-page" aria-labelledby="login-title">
-      <div className="auth-panel">
+      <Card className="auth-panel">
         <h1 id="login-title">Entrar</h1>
         {registrationSucceeded && (
           <p className="form-message form-message--success" role="status">
@@ -82,7 +83,7 @@ export function LoginPage() {
         <p className="auth-alternative">
           Ainda não possui uma conta? <Link to="/register">Criar conta</Link>
         </p>
-      </div>
+      </Card>
     </section>
   )
 }
